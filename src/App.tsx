@@ -264,6 +264,8 @@ export default function App() {
         <p className="dua-translation">
           “The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.”
         </p>
+           <DailyHadithCard />
+
       </section>
 
       <footer className="footer">
