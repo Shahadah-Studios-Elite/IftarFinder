@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | IftarFinder</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: radial-gradient(circle at top center, #132240 0%, #070d19 75%);
+        color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .card {
+        background: rgba(15, 25, 46, 0.8);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 24px;
+        padding: 2.5rem 2rem;
+        max-width: 440px;
+        width: 100%;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      }
+      .moon {
+        font-size: 3rem;
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+      .code {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #eab308;
+        background: rgba(234, 179, 8, 0.14);
+        border: 1px solid rgba(234, 179, 8, 0.35);
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: 1.65rem;
+        margin-bottom: 0.65rem;
+        color: #ffffff;
+      }
+      p {
+        font-size: 0.92rem;
+        color: #94a3b8;
+        line-height: 1.55;
+        margin-bottom: 1.75rem;
+      }
+      .btn-home {
+        display: inline-block;
+        background: #eab308;
+        color: #070d19;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.92rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+      .btn-home:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="moon"><svg xmlns="http://w3.org" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3a9 9 0 1 0 8.5 12A7 7 0 1 1 12 3"/><path d="m17 5 .9 2.1 2.1.3-1.6 1.5.4 2.1L17 9.9 15.2 11l.4-2.1L14 7.4l2.1-.3z"/>
+</svg></span>
+      <span class="code">Error 404</span>
+      <h1>You’ve Wandered Off Track</h1>
+      <p>
+        This page doesn’t exist on IftarFinder. Head back to the live Maghrib tracker so you don’t
+        miss Iftar.
+      </p>
+      <a href="./" class="btn-home">Return to IftarFinder</a>
+    </main>
+  </body>
+</html>
