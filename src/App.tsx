@@ -42,7 +42,7 @@ export default function App() {
       const yyyy = now.getFullYear();
 
       const res = await fetch(
-        `https://aladhan.com{dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`
+        `https://api.aladhan.com/v1/timings/{dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`
       );
       if (!res.ok) throw new Error('API failed');
       const json = await res.json();
@@ -74,9 +74,10 @@ export default function App() {
         const { latitude, longitude } = pos.coords;
         let placeName = `${latitude.toFixed(3)}, ${longitude.toFixed(3)}`;
         try {
-          const geoRes = await fetch(
-            `https://openstreetmap.org{latitude}&lon=${longitude}`
-          );
+       const geoRes = await fetch(
+  `https://` + `nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`
+);
+
           const geoData = await geoRes.json();
           const city =
             geoData.address?.city ||
@@ -105,11 +106,9 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(
-        `https://openstreetmap.org{encodeURIComponent(
-          searchQuery
-        )}&limit=1`
-      );
+     const res = await fetch(
+  `https://` + `nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&limit=1`
+);
       const results = await res.json();
       if (results && results.length > 0) {
         const place = results[0];
