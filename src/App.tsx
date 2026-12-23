@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Moon, MapPin, Navigation, Search, Sparkles } from 'lucide-react';
 import FastingProgressBar from './components/FastingProgressBar';
+import DailyHadithCard from './components/DailyHadithCard';
+
 interface PrayerData {
   Fajr: string;
   Sunrise: string;
