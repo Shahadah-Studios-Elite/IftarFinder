@@ -36,11 +36,17 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const timestamp = Math.floor(Date.now() / 1000);
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+
       const res = await fetch(
-        `https://aladhan.com{timestamp}?latitude=${lat}&longitude=${lon}&method=2`
+        `https://aladhan.com{dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`
       );
+      if (!res.ok) throw new Error('API failed');
       const json = await res.json();
+
       if (json.code === 200) {
         setTimings(json.data.timings);
         const h = json.data.date.hijri;
@@ -49,7 +55,7 @@ export default function App() {
         setError('Could not load prayer times for this location.');
       }
     } catch {
-      setError('Network error while fetching Maghrib schedule.');
+      setError('Network error while fetching Maghrib schedule. Please check your connection.');
     } finally {
       setLoading(false);
     }
@@ -141,7 +147,6 @@ export default function App() {
       target.setHours(hours, minutes, 0, 0);
 
       if (now.getTime() >= target.getTime()) {
-        // Maghrib today has passed; count down to tomorrow's Maghrib
         target.setDate(target.getDate() + 1);
         setIsNextDay(true);
       } else {
@@ -196,7 +201,7 @@ export default function App() {
           <input
             type="text"
             className="search-input"
-            placeholder="Or enter any city worldwide (e.g. Toronto, London, Cairo)..."
+            placeholder="Or enter any city worldwide (e.g. Prince Albert, Toronto, London)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
