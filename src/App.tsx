@@ -50,7 +50,7 @@ export default function App() {
       const yyyy = now.getFullYear();
 
       const res = await fetch(
-        `https://api.aladhan.com/v1/timings/{dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2`
+        `https://api.aladhan.com/v1/timings/{dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=2&tune=0,0,0,0,0,2,0,0,0`
       );
       if (!res.ok) throw new Error('API failed');
       const json = await res.json();
