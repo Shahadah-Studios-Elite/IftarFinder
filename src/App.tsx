@@ -31,7 +31,13 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   const cleanTime = (raw: string) => raw.split(' ')[0];
-
+  const format12Hour = (raw: string) => {
+    const [hourStr, minuteStr] = cleanTime(raw).split(':');
+    let hour = parseInt(hourStr, 10);
+    const period = hour >= 12 ? 'PM' : 'AM';
+    hour = hour % 12 || 12;
+    return `${hour}:${minuteStr} ${period}`;
+  };
   const fetchTimings = useCallback(async (lat: number, lon: number) => {
     setLoading(true);
     setError(null);
@@ -216,28 +222,29 @@ export default function App() {
         </div>
         <div className="timer-display">{countdown}</div>
         {timings && (
-          <div className="maghrib-exact">
-            Maghrib Adhan at <strong>{cleanTime(timings.Maghrib)}</strong> • {hijriDate}
+                  <div className="maghrib-exact">
+            Maghrib Adhan at <strong>{format12Hour(timings.Maghrib)}</strong> • {hijriDate}
           </div>
         )}
       </section>
 
-      {timings && (
+       {timings && (
         <section className="grid-times">
           <div className="time-box">
             <span>Suhoor Ends (Fajr)</span>
-            <strong>{cleanTime(timings.Fajr)}</strong>
+            <strong>{format12Hour(timings.Fajr)}</strong>
           </div>
           <div className="time-box highlight">
             <span>Iftar (Maghrib)</span>
-            <strong>{cleanTime(timings.Maghrib)}</strong>
+            <strong>{format12Hour(timings.Maghrib)}</strong>
           </div>
           <div className="time-box">
             <span>Taraweeh / Isha</span>
-            <strong>{cleanTime(timings.Isha)}</strong>
+            <strong>{format12Hour(timings.Isha)}</strong>
           </div>
         </section>
       )}
+
 
       <section className="dua-box">
         <p className="arabic-text">
