@@ -392,3 +392,42 @@ body {
   font-size: 0.75rem;
   color: var(--text-muted);
 }
+
+body {
+  flex-direction: column;
+  align-items: center;
+}
+
+.eliteads-slot {
+  width: 100%;
+  max-width: 728px;
+  margin: 1.25rem auto 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.eliteads-scale {
+  width: 728px;
+  height: 90px;
+  transform-origin: top center;
+}
+
+
+@media (max-width: 760px) {
+  .eliteads-slot {
+    height: 68px;
+  }
+  .eliteads-scale {
+    transform: scale(0.75);
+  }
+}
+
+@media (max-width: 560px) {
+  .eliteads-slot {
+    height: 45px;
+  }
+  .eliteads-scale {
+    transform: scale(0.48);
+  }
+}
