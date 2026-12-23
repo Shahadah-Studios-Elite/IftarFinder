@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Moon, MapPin, Navigation, Search, Sparkles } from 'lucide-react';
-
+import FastingProgressBar from './components/FastingProgressBar';
 interface PrayerData {
   Fajr: string;
   Sunrise: string;
@@ -217,6 +217,16 @@ export default function App() {
       </section>
 
       <section className="countdown-card">
+                {timings && (
+          <>
+            <FastingProgressBar
+              fajrRaw={timings.Fajr}
+              maghribRaw={timings.Maghrib}
+            />
+        
+          </>
+        )}
+
         <div className="countdown-label">
           {isNextDay ? 'Time Until Tomorrow’s Iftar (Maghrib)' : 'Time Remaining Until Iftar (Maghrib)'}
         </div>
@@ -225,7 +235,8 @@ export default function App() {
                   <div className="maghrib-exact">
             Maghrib Adhan at <strong>{format12Hour(timings.Maghrib)}</strong> • {hijriDate}
           </div>
-        )}
+        
+    )}
       </section>
 
        {timings && (
